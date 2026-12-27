@@ -33,7 +33,7 @@ public class HabitTracker {
             for(Habit habit: habitList)
             {
                 System.out.printf("\nId:"+habit.id+" | Name:"+habit.name+" | Streak:"+
-                    habit.currentStreak+" | Last Completion Date:"+habit.lastCompletionDate.toString()
+                    habit.currentStreak+" | Last Completion Date:"+habit.lastCompletionDate
                     +" | Longest Streak:"+habit.longestStreak
                 );
             }

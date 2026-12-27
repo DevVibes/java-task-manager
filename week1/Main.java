@@ -1,14 +1,13 @@
 package week1;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main
 {
 
-    public void showTaskMenu()
+    public void showTaskMenu(Scanner sc, TaskList list, FileStorage storage)
     {
-         TaskList list = new TaskList();
-        Scanner sc = new Scanner(System.in);
         
         while(true)
         {
@@ -46,8 +45,13 @@ public class Main
                         list.markComplete(task);
                         break;
                     case 4:
-                        System.out.println("\nQuitting...");
-                        sc.close();
+                        try{
+                    storage.storeTasks(list);
+                }
+                catch(IOException e)
+                {
+                    System.out.println("Failed to save!");;
+                }
                         return;
                     default:
                         System.out.println("Enter valid choice!");
@@ -61,17 +65,15 @@ public class Main
 
 
 
-    public void showHabitMenu()
+    public void showHabitMenu(Scanner sc,HabitTracker tracker,FileStorage storage)
     {
-        Scanner sc = new Scanner(System.in);
-        HabitTracker tracker = new HabitTracker();
         
         int ch;
 
         while(true){
 
         
-        System.out.println("========= Habit Tracker =========");
+        System.out.println("\n========= Habit Tracker =========\n");
         System.out.println("1.Add habit\n2.Mark Done\n3.List Habits\n4.Return to main menu");
         System.out.println("Enter choice:");
 
@@ -96,7 +98,13 @@ public class Main
                 break;
 
             case 4:
-                sc.close();
+                try{
+                    storage.storeHabits(tracker);
+                }
+                catch(IOException e)
+                {
+                    System.out.println("Failed to save!");;
+                }
                 return;
 
             default:
@@ -104,7 +112,6 @@ public class Main
                 break;
             }
             
-        sc.close();
         }
          
     }
@@ -114,9 +121,15 @@ public class Main
 
         Scanner sc = new Scanner(System.in);
         Main newMain = new Main();
+        HabitTracker tracker = new HabitTracker();
+        TaskList list = new TaskList();
+        FileStorage storage = new FileStorage();
+
+
 
         while(true)
        {
+            System.out.println("\n############\n");
             System.out.println("1.Task Manager\n2.Habit Tracker\n3.Exit");
             System.out.println("Enter choice:");
 
@@ -124,10 +137,11 @@ public class Main
             
             switch (ch) {
                 case 1:
-                    newMain.showTaskMenu();
+                    newMain.showTaskMenu(sc,list,storage);
                     break;
                 case 2:
-                    newMain.showHabitMenu();
+                    newMain.showHabitMenu(sc,tracker,storage);
+                    break;
                 case 3:
                     sc.close();
                     return ;

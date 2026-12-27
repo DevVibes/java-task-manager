@@ -21,10 +21,19 @@ public class Habit {
     }
 
     public void markComplete()
-    {
+    { 
         LocalDate today = LocalDate.now();
+        if(lastCompletionDate == null)
+        {
+            lastCompletionDate =  today;
+            currentStreak++;
+        }
 
-        long gap = ChronoUnit.DAYS.between(lastCompletionDate,today);
+       
+
+        else
+        {
+            long gap = ChronoUnit.DAYS.between(lastCompletionDate,today);
 
         if(gap == 0)
         {
@@ -33,19 +42,23 @@ public class Habit {
         }
             
 
-        else if(gap ==1)
-        {
+        else if(gap ==1){
             currentStreak++;
-            if(currentStreak > longestStreak)
-                longestStreak = currentStreak;
         }
 
         else    
+        {
             currentStreak=1;
+        }
+            System.out.println("Marked Comple");
 
-         lastCompletionDate = today;
-         System.out.println("Habit marked completed");
-
+            lastCompletionDate = today;
+        }
+        
+        if(currentStreak > longestStreak)
+                longestStreak = currentStreak;
     }
+
+    
 }
     
