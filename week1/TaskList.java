@@ -18,23 +18,21 @@ class CompareStatus implements Comparator<Task>
     }
 }
 
-    
-
 
 public class TaskList {
-    ArrayList<Task> list;
+    ArrayList<Task> taskList;
     int taskCount;
 
     TaskList() {
-        list = new ArrayList<>();
+        taskList = new ArrayList<>();
         taskCount = 0;
 
     }
 
-    public void addTask(String title, String priority) {
+    public void addTask(String title, Priority priority, String category) {
         int nextId = ++taskCount;
-        Task task = new Task(nextId, title, priority, false);
-        list.add(task);
+        Task task = new Task(nextId, title, priority, false, category);
+        taskList.add(task);
         System.out.println("Task added Successfully!");
         
     }
@@ -45,11 +43,11 @@ public class TaskList {
 
         else {
 
-            list.sort(new CompareStatus());
+            taskList.sort(new CompareStatus());
 
             System.out.println("======Tasks=====");
 
-            for (Task task : list) {
+            for (Task task : taskList) {
                 System.out.print("ID: " + task.id);
                 System.out.print(" | Title: " + task.title);
                 System.out.print(" | Priority: " + task.priority);
@@ -61,7 +59,7 @@ public class TaskList {
 
 
     public void markComplete(int id) {
-        for (Task task : list) {
+        for (Task task : taskList) {
             if (task.id == id) {
                 if (!task.completed) {
                     task.completed = true;
