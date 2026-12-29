@@ -125,6 +125,14 @@ public class Main
         TaskList list = new TaskList();
         FileStorage storage = new FileStorage();
 
+        try{
+            storage.loadTasks(list);
+        }
+        catch(IOException e)
+        {
+            System.out.println("Failed to load tasks");
+        }
+        
 
 
         while(true)

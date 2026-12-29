@@ -43,5 +43,27 @@ public void storeTasks(TaskList list) throws IOException
         }
     }
 
-    
+    public  void loadTasks(TaskList list) throws IOException
+    {
+        try(BufferedReader reader = new BufferedReader(new FileReader("tasks.txt"))) 
+        {
+            String line ;
+            while ( ( line = reader.readLine()) != null) {
+                
+                String[] fields = line.split("\\|");
+
+                int id = (Integer.parseInt(fields[0]));
+                String title = fields[1];
+                Priority priority = Priority.valueOf(fields[2]);
+                boolean completed = Boolean.parseBoolean(fields[3]);
+                String category = fields[4];
+                 
+                Task task = new Task(id, title, priority, completed, category);
+                list.taskList.add(task);
+                list.taskCount++;
+                
+            }
+            System.out.println("Tasks loaded from file!");
+        }
+    }
 }

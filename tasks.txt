@@ -1,2 +1,4 @@
-1|learn java|HIGH|false|learning
-2|water plants|MEDIUM|false|2
+2|eat food|HIGH|false|health
+3|water plants|MEDIUM|false|chores
+1|learn java|HIGH|true|learning
+4|build project|HIGH|false|portfolio
