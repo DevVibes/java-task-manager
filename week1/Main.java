@@ -127,13 +127,12 @@ public class Main
 
         try{
             storage.loadTasks(list);
+            storage.loadHabits(tracker);
         }
         catch(IOException e)
         {
-            System.out.println("Failed to load tasks");
+            System.out.println("Failed to load");
         }
-        
-
 
         while(true)
        {

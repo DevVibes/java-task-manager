@@ -20,6 +20,16 @@ public class Habit {
 
     }
 
+    Habit(int id, String name, int currentStreak, LocalDate lastCompletionDate, int longestStreak)
+    {
+        this.id = id;
+        this.name = name;
+        this.currentStreak = currentStreak;
+        this.lastCompletionDate = lastCompletionDate;
+        this.longestStreak = longestStreak;
+    } 
+
+
     public void markComplete()
     { 
         LocalDate today = LocalDate.now();
@@ -28,8 +38,6 @@ public class Habit {
             lastCompletionDate =  today;
             currentStreak++;
         }
-
-       
 
         else
         {
@@ -57,8 +65,6 @@ public class Habit {
         
         if(currentStreak > longestStreak)
                 longestStreak = currentStreak;
-    }
-
-    
+    }    
 }
     
