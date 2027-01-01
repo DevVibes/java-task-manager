@@ -52,7 +52,8 @@ public class TaskList {
                 System.out.print(" | Title: " + task.title);
                 System.out.print(" | Priority: " + task.priority);
                 System.out.print(" | Status: " + 
-                (task.completed ? "[DONE]" : "[PENDING]")+"\n");
+                (task.completed ? "[DONE]" : "[PENDING]"));
+                System.out.print(" | Category:"+ task.category+"\n");
             }
         }
     }
@@ -73,4 +74,53 @@ public class TaskList {
         }
         System.out.println("Task not found!");
     }
+    
+    
+    public void filterByCategory(String category) {
+        boolean found = false;
+
+        for (Task task : taskList) {
+            if (task.category.equalsIgnoreCase(category)) {
+
+                if (!found)
+                    System.out.println("\n====== Filtered Tasks ======");
+
+                System.out.println("ID: " + task.id
+                    + " | Title: " + task.title
+                    + " | Priority: " + task.priority
+                    + " | Category: " + task.category
+                    + " | Status: " + (task.completed ? "[DONE]" : "[PENDING]"));
+
+                found = true;
+            }
+        }
+
+        if (!found)
+            System.out.println("No tasks found in this category!");
+    }
+    
+    
+    public void filterByPriority(Priority priority) {
+        boolean found = false;
+
+        for (Task task : taskList) {
+            if (task.priority == priority) {
+
+                if (!found)
+                    System.out.println("\n====== Filtered Tasks ======");
+
+                System.out.println("ID: " + task.id
+                    + " | Title: " + task.title
+                    + " | Priority: " + task.priority
+                    + " | Category: " + task.category
+                    + " | Status: " + (task.completed ? "[DONE]" : "[PENDING]"));
+
+                found = true;
+            }
+        }
+
+        if (!found)
+            System.out.println("No tasks found with this priority!");
+    }
+    
 }
