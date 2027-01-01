@@ -6,60 +6,110 @@ import java.util.Scanner;
 public class Main
 {
 
-    public void showTaskMenu(Scanner sc, TaskList list, FileStorage storage)
+    
+public void showTaskMenu(Scanner sc, TaskList list, FileStorage storage)
+{
+    while(true)
     {
-        
-        while(true)
-        {
-            System.out.println("======Task Manager=======");
-            System.out.println("1.add task\n2.list tasks\n3.mark complete\n4.Return to main menu");
-            System.out.println("Enter your choice(1-4)");
-            int ch = sc.nextInt();
-            sc.nextLine();
-            
-                switch (ch) {
+        System.out.println("\n====== Task Manager =======");
+        System.out.println("1. Add task");
+        System.out.println("2. List tasks");
+        System.out.println("3. Mark complete");
+        System.out.println("4. Filter tasks");
+        System.out.println("5. Return to main menu");
+
+        System.out.println("Enter your choice (1-5):");
+        int ch = sc.nextInt();
+        sc.nextLine();
+
+        switch (ch) {
+            case 1:
+                System.out.println("Enter task title:");
+                String title = sc.nextLine();
+
+                System.out.println("Enter task priority:");
+                String priority = sc.nextLine();
+
+                System.out.println("Enter task category:");
+                String category = sc.nextLine();
+
+                try {
+                    list.addTask(title,
+                        Priority.valueOf(priority.trim().toUpperCase()),
+                        category);
+                }
+                catch(IllegalArgumentException e) {
+                    System.out.println("Enter valid priority! (low/medium/high)");
+                }
+                break;
+
+            case 2:
+                list.listTask();
+                break;
+
+            case 3:
+                System.out.println("Enter task id to mark complete:");
+                int task = sc.nextInt();
+                sc.nextLine();
+                list.markComplete(task);
+                break;
+
+            case 4:
+                System.out.println("\n====== Filter Tasks ======");
+                System.out.println("1. Filter by category");
+                System.out.println("2. Filter by priority");
+                System.out.println("3. Back");
+
+                System.out.println("Enter choice:");
+                int filterChoice = sc.nextInt();
+                sc.nextLine();
+
+                switch(filterChoice) {
                     case 1:
-                        System.out.println("Enter task title");
-                        String title = sc.nextLine();
-                        System.out.println("Enter task priority:");
-                        String priority = sc.next();
-                        System.out.println("Enter task category:");
-                        sc.nextLine();
-                        String category = sc.nextLine();
-                        try{
-                            list.addTask(title, Priority.valueOf(priority.toUpperCase()),category);
-                        }
-                        catch(Exception e){
-                            System.out.println("Enter valid priotity!!! (low/medium/high)");
-                        }
-                        
+                        System.out.println("Enter category:");
+                        String filterCategory = sc.nextLine();
+                        list.filterByCategory(filterCategory);
                         break;
-                    
+
                     case 2:
-                        list.listTask();
+                        System.out.println("Enter priority (LOW/MEDIUM/HIGH):");
+                        String filterPriority = sc.nextLine();
+
+                        try {
+                            Priority p = Priority.valueOf(
+                                filterPriority.trim().toUpperCase());
+                            list.filterByPriority(p);
+                        }
+                        catch(IllegalArgumentException e) {
+                            System.out.println("Invalid priority!");
+                        }
                         break;
-                    
+
                     case 3:
-                        System.out.println("Enter task id to mark complete:");
-                        int task = sc.nextInt();
-                        list.markComplete(task);
                         break;
-                    case 4:
-                        try{
-                    storage.storeTasks(list);
-                }
-                catch(IOException e)
-                {
-                    System.out.println("Failed to save!");;
-                }
-                        return;
+
                     default:
                         System.out.println("Enter valid choice!");
                         break;
                 }
-        }         
+                break;
 
+            case 5:
+                try {
+                    storage.storeTasks(list);
+                }
+                catch(IOException e) {
+                    System.out.println("Failed to save!");
+                }
+                return;
+
+            default:
+                System.out.println("Enter valid choice!");
+                break;
+        }
     }
+}
+
     
 
 
@@ -127,13 +177,12 @@ public class Main
 
         try{
             storage.loadTasks(list);
+            storage.loadHabits(tracker);
         }
         catch(IOException e)
         {
-            System.out.println("Failed to load tasks");
+            System.out.println("Failed to load");
         }
-        
-
 
         while(true)
        {

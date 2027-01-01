@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.FileReader;
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class FileStorage {
 
@@ -57,13 +58,39 @@ public void storeTasks(TaskList list) throws IOException
                 Priority priority = Priority.valueOf(fields[2]);
                 boolean completed = Boolean.parseBoolean(fields[3]);
                 String category = fields[4];
-                 
+                
                 Task task = new Task(id, title, priority, completed, category);
                 list.taskList.add(task);
                 list.taskCount++;
                 
             }
             System.out.println("Tasks loaded from file!");
+        }
+    }
+
+
+    public void loadHabits(HabitTracker tracker) throws IOException
+    {
+        try(BufferedReader reader = new BufferedReader(new FileReader("habits.txt")))
+        {
+            String line;
+
+            while((line = reader.readLine())!=null)
+            {
+                String[] fields = line.split("\\|");
+
+                int id = Integer.parseInt(fields[0]);
+                String name = fields[1];
+                int currentStreak = Integer.parseInt(fields[2]);
+                LocalDate lastCompletionDate = (fields[3].equals("null")) ? null : LocalDate.parse(fields[3]);
+                int longestStreak = Integer.parseInt(fields[4]);
+                
+                Habit habit = new Habit(id, name, currentStreak,
+                    lastCompletionDate, longestStreak);
+
+                tracker.habitList.add(habit);
+                tracker.nextId = Math.max(tracker.nextId, id);
+            }
         }
     }
 }
